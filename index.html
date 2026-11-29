@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Николай — Сайт тренера — демо</title>
+<meta name="description" content="Николай: персональные тренировки в зале и онлайн-занятия.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#090b08;--c:#141713;--l:#2b3128;--a:#c8ff3d;--a2:#36e6a0;--m:#a3ab9e;--r:20px;--tx:#f3f5ef;--e:cubic-bezier(.2,.8,.2,1)}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,sans-serif;overflow-x:hidden}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--a),var(--a2));transform-origin:0 0;transform:scaleX(0);z-index:30}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--l)}
+.hd{display:flex;align-items:center;gap:10px;height:66px}
+.logo{margin-right:auto;font-weight:900;text-transform:uppercase;color:inherit;text-decoration:none}
+nav{display:flex;gap:16px}nav a{color:var(--m);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:2px solid transparent;transition:.3s}nav a.cur{color:var(--tx);border-color:var(--a)}
+#burger{display:none}
+button,.btn{position:relative;overflow:hidden;font:inherit;cursor:pointer;background:var(--c);color:var(--tx);border:1px solid var(--l);border-radius:12px;padding:11px 18px;text-decoration:none;display:inline-block;text-align:center;transition:transform .35s var(--e),border-color .3s,box-shadow .35s,background .3s}
+@media(hover:hover){button:hover,.btn:hover{border-color:var(--a);filter:brightness(1.12)}}button:active,.btn:active{transform:scale(.96)}
+.p{background:linear-gradient(110deg,var(--a),var(--a2));color:#0d1004;border:0;font-weight:800}.p:hover{box-shadow:0 10px 30px color-mix(in srgb,var(--a) 35%,transparent)}
+.rip{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff8;pointer-events:none;animation:rip .6s ease-out forwards}@keyframes rip{to{transform:scale(18);opacity:0}}
+.on{border-color:var(--a)!important;box-shadow:inset 0 0 0 1px var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+main{overflow-x:clip}
+section{padding:72px 0}
+h1{font-size:clamp(38px,8vw,76px);line-height:1.02;text-transform:uppercase;font-weight:900}
+h1 span{background:linear-gradient(100deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(27px,5vw,42px);text-transform:uppercase;line-height:1.15;margin-bottom:20px}
+.m{color:var(--m)}.sm{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center;min-height:80vh}
+.pw{position:relative;transition:transform .2s}.pw:before{content:"";position:absolute;inset:-30px;background:radial-gradient(circle,color-mix(in srgb,var(--a) 25%,transparent),transparent 68%);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4;transform:scale(1.07)}}
+.photo{position:relative;aspect-ratio:4/5;border:1px solid var(--l);border-radius:var(--r);background:linear-gradient(150deg,var(--l),var(--c));display:grid;place-items:center;overflow:hidden;color:var(--m)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.stats{display:flex;gap:28px;margin-top:30px}.stats b{display:block;font-size:30px;color:var(--a)}
+.tape{overflow:hidden;border-block:1px solid var(--l);padding:13px 0;white-space:nowrap}.tape div{display:inline-block;animation:run 24s linear infinite;font-weight:900;text-transform:uppercase}.tape.stop div{animation-play-state:paused}@keyframes run{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:var(--r);padding:22px;min-width:0;transition:transform .4s var(--e),border-color .4s}
+.grid .card{display:flex;flex-direction:column;gap:10px}.grid .card:hover{border-color:var(--a);box-shadow:0 14px 34px #0004}.grid .card .row{margin-top:auto}
+.ico{font-size:34px}.price{font-size:32px;font-weight:900;color:var(--a)}
+.fav{align-self:flex-end;padding:5px 12px}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;margin-top:10px;background:var(--c);border:1px solid var(--l);border-radius:14px;animation:in .45s var(--e) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px;margin-top:10px}
+input[type=range]{accent-color:var(--a);padding:0;border:0}input[type=checkbox]{width:auto;margin:5px 0 0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer}
+.clock{font-size:clamp(70px,20vw,130px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;text-align:center}
+.meter{height:8px;border-radius:9px;background:var(--l);overflow:hidden;margin-top:12px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .4s}
+.center{justify-content:center}
+details{padding:15px 18px;margin-top:10px;border:1px solid var(--l);border-radius:14px;background:var(--c)}summary{cursor:pointer;font-weight:700}details p{color:var(--m);margin-top:8px;animation:in .4s}
+.narrow{max-width:640px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);border:1px solid var(--l);padding:16px;border-radius:12px;margin-top:16px;user-select:all}
+dialog{margin:auto;width:min(500px,calc(100% - 24px));max-height:86vh;background:var(--c);color:var(--tx);border:1px solid var(--l);border-radius:var(--r);padding:24px}dialog[open]{animation:in .35s var(--e)}dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:40;width:max-content;max-width:90%;transition:.35s var(--e)}#toast.show{opacity:1;transform:translate(-50%,0)}
+#up{position:fixed;right:16px;bottom:90px;z-index:15;opacity:0;pointer-events:none}#up.show{opacity:1;pointer-events:auto}
+.dock{display:none}
+footer{border-top:1px solid var(--l);padding:34px 0 110px;color:var(--m)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--e),transform .7s var(--e)}.js .rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+.hero,.grid{grid-template-columns:minmax(0,1fr)}section{padding:52px 0}#burger{display:block}.top-cta{display:none}
+nav{display:none;position:absolute;left:0;right:0;top:66px;background:var(--bg);flex-direction:column;padding:20px;border-bottom:1px solid var(--l)}nav.open{display:flex;animation:in .3s}
+.dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:15;background:var(--c);border:1px solid var(--l);border-radius:18px;padding:6px}.dock a{color:var(--tx);text-decoration:none;text-align:center;font-size:12px;padding:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+.pic{width:100%;border-radius:calc(var(--r) - 4px);overflow:hidden;line-height:0;pointer-events:none}.pic svg{width:100%;height:auto}
+.photo>.pic,.photo>.pic svg{height:100%}.tile{padding:8px;display:grid;gap:8px}
+@media(max-width:860px){#pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{--ink:#3f5c00}body.light{--bg:#f4f6ef;--c:#fff;--l:#d8ddd0;--tx:#161a12;--m:#59614f}body.light h2,body.light .price,body.light .stats b{color:var(--ink)}body.light h1 span{background:#3f5c00;-webkit-background-clip:text;background-clip:text}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px;background:#ffd84d;color:#111">Кнопки не работают в этом режиме просмотра. Откройте сайт по ссылке в браузере.</p></noscript>
+<div id="bar"></div>
+<header><div class="w hd"><a class="logo" href="#top" data-t="name"></a><nav id="nav"><a href="#formats">Форматы</a><a href="#match">Подбор</a><a href="#schedule">Расписание</a><a href="#prices">Цены</a><a href="#timer">Таймер</a><a href="#faq">Вопросы</a></nav><button id="theme" aria-label="Сменить тему">◐</button><a class="btn p top-cta" href="#book">Записаться</a><button id="burger" aria-label="Меню" aria-expanded="false">☰</button></div></header>
+<main>
+<div class="w"><section class="hero" id="top"><div><p class="m">● Тренер в зале и онлайн · Николай</p><h1>Тренируйся<br><span>с планом</span></h1><p class="m" style="margin-top:18px">Персональные занятия в зале и онлайн-уроки. Выбери удобный формат и время.</p><div class="row"><a class="btn p" href="#book">Записаться к Николаю →</a><a class="btn" href="#match">Подобрать формат</a><button id="share">Поделиться</button></div><div class="stats" id="stats"></div></div><div class="pw" id="pw"><div class="photo" id="photo"></div></div></section></div>
+<div class="tape" id="tape"><div id="tapeText"></div></div>
+<div class="w">
+<section class="rv" id="about"><h2>О Николае</h2><p class="narrow" data-t="about"></p><div class="row"><button id="pause">⏸ Остановить бегущую строку</button></div></section>
+<section class="rv" id="formats"><h2>Форматы</h2><div class="grid" id="fmt"></div></section>
+<section class="rv" id="gallery"><h2>Картинки</h2><p class="m">Иллюстрации. Нажми, чтобы увеличить.</p><div class="grid" id="pics" style="margin-top:16px"></div></section>
+<section class="rv" id="match"><h2>Подбор формата</h2><div class="card narrow" id="quiz" aria-live="polite"></div></section>
+<section class="rv" id="schedule"><h2>Расписание</h2><div class="row" id="filters"></div><select id="day" aria-label="День"></select><div id="slots"></div></section>
+<section class="rv" id="prices"><h2>Цены</h2><div class="row" style="margin:0 0 18px"><button id="onlyFav" aria-pressed="false">♡ Только избранное</button></div><div class="grid" id="plans"></div><p class="m" id="nofav" hidden>В избранном пока пусто.</p>
+<div class="card narrow" style="margin-top:18px"><h3>Калькулятор разовых занятий</h3><select id="calcType" aria-label="Формат"></select><input type="range" id="calcN" min="1" max="20" value="4" aria-label="Количество занятий"><p>Занятий: <b id="calcCount"></b></p><p class="price" id="calcSum" aria-live="polite"></p><div class="row"><button id="calcBook" class="p">Добавить в заявку</button></div></div></section>
+<section class="rv" id="timer"><h2>Интервальный таймер</h2><div class="card narrow"><div class="row center" id="presets"></div><p class="m" id="phase" style="text-align:center;margin-top:16px" aria-live="polite"></p><div class="clock" id="clock"></div><div class="meter"><i id="tbar"></i></div><div class="row center"><button class="p" id="start">▶ Старт</button><button id="resetT">↺ Сброс</button><button id="minus">− Раунд</button><button id="plus">+ Раунд</button><button id="sound" aria-pressed="false">🔇 Звук выкл.</button></div><p class="m sm" style="margin-top:14px">Подбирайте нагрузку по самочувствию. При боли или головокружении остановитесь.</p></div></section>
+<section class="rv" id="pack"><h2>Собери сумку</h2><div class="card narrow"><div class="row" style="margin:0"><button data-pack="gym">В зал</button><button data-pack="home">Онлайн</button></div><div id="list"></div><div class="meter"><i id="pbar"></i></div><p id="ptext" aria-live="polite"></p><div class="row"><button id="clearPack">Сбросить отметки</button></div></div></section>
+<section class="rv" id="faq"><h2>Вопросы</h2><div class="narrow"><input id="search" placeholder="Поиск по вопросам" aria-label="Поиск по вопросам"><div class="row"><button id="openAll">Раскрыть все</button><button id="closeAll">Свернуть все</button></div><div id="qa"></div><p class="m" id="noq" hidden>Ничего не найдено. Задайте вопрос в комментарии к заявке.</p></div></section>
+<section class="rv" id="book"><h2>Запись к Николаю</h2><form id="form" class="card narrow"><input id="fn" required maxlength="60" placeholder="Ваше имя" aria-label="Ваше имя"><select id="ff" aria-label="Формат"></select><input id="fw" required maxlength="100" placeholder="Удобные день и время" aria-label="Удобные день и время"><div class="row" id="chips"></div><textarea id="fc" maxlength="300" rows="3" placeholder="Цель и опыт тренировок (без медицинских данных)" aria-label="Комментарий"></textarea><p class="m sm" id="count">0 / 300</p><label class="chk"><input type="checkbox" id="adult" required><span>Мне есть 18 лет, или запись согласована с родителем</span></label><div class="row"><button class="p">Составить заявку</button><button type="button" id="clearForm">Очистить</button></div><div id="out" aria-live="polite"></div></form></section>
+</div></main>
+<footer><div class="w"><b data-t="name"></b><p data-t="address"></p><p class="sm">Демо-версия для Николая: цены и расписание указаны для примера.</p><div class="row"><button id="addr">Скопировать адрес</button><button id="rules">Данные на сайте</button><a class="btn" href="#top">Наверх ↑</a></div></div></footer>
+<button id="up" aria-label="Наверх">↑</button>
+<div class="dock"><a href="#formats">✦<br>Форматы</a><a href="#schedule">◷<br>Время</a><a href="#timer">◉<br>Таймер</a><a href="#book">✎<br>Запись</a></div>
+<dialog id="dlg"><div id="dbody"></div><div class="row"><button id="dclose">Закрыть</button></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+/* ===== НАСТРОЙКИ ТРЕНЕРА: меняется только этот блок ===== */
+const C={
+ name:"Николай",
+ about:"Здесь будет рассказ о Николае: опыт, образование, направления и подход к занятиям. Добавляем только настоящие факты.",
+ photo:"",telegram:"",whatsapp:"",
+ address:"Адрес зала: уточняется",
+ formats:[["В зале","Персональная тренировка с разбором техники.","🏋️","Занятие вместе с Николаем в зале. Содержание и длительность согласуются до записи."],["Онлайн","Урок по видеосвязи из дома или из зала.","💻","Понадобятся камера, интернет и свободное место."],["План тренировок","Программа для самостоятельных занятий.","📋","Состав и срок программы согласуются с Николаем. Цена уточняется."]],
+ slots:[["Понедельник","10:00","Зал"],["Вторник","19:00","Онлайн"],["Четверг","18:00","Зал"],["Суббота","11:00","Онлайн"]],
+ plans:[["Тренировка в зале",2000,"1 занятие"],["Онлайн-занятие",1500,"1 занятие"],["Онлайн-пакет",10000,"8 занятий"]]
+};
+/* ======================================================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
+const KEY='trainer-';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+const go=id=>$(id).scrollIntoView();
+let toastT;function toast(m){$('#toast').textContent=m;$('#toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('show'),2400)}
+function modal(title,text){$('#dbody').replaceChildren(el('h3',title),el('p',text,'m'));if(!$('#dlg').open)$('#dlg').showModal()}
+function copy(text){const fail=()=>modal('Скопируйте вручную',text);navigator.clipboard?navigator.clipboard.writeText(text).then(()=>toast('Скопировано'),fail):fail()}
+$$('[data-t]').forEach(e=>e.textContent=C[e.dataset.t]);
+if(C.photo){const i=el('img');i.src=C.photo;i.alt=C.name;$('#photo').replaceChildren(i)}
+[[C.formats.length,'формата'],[C.slots.length,'окна в неделю'],[2,'варианта: зал и онлайн']].forEach(([n,t])=>{const d=el('div');d.append(el('b',n),el('span',t,'m sm'));$('#stats').append(d)});
+$('#tapeText').textContent=(C.formats.map(f=>f[0]).join('  ✦  ')+'  ✦  ').repeat(6);
+$('#pause').onclick=e=>{const s=$('#tape').classList.toggle('stop');e.currentTarget.textContent=s?'▶ Запустить бегущую строку':'⏸ Остановить бегущую строку'};
+/* картинки */
+const ART={"dumbbell": "<svg viewBox=\"0 0 400 300\" role=\"img\" aria-label=\"Гантель\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"300\" fill=\"#12160f\" style=\"fill:var(--c)\"/><circle cx=\"300\" cy=\"80\" r=\"110\" style=\"fill:var(--a);opacity:.13\"/><circle cx=\"80\" cy=\"250\" r=\"90\" style=\"fill:var(--a2);opacity:.13\"/><ellipse cx=\"200\" cy=\"248\" rx=\"140\" ry=\"12\" fill=\"#000\" opacity=\".3\"/><g transform=\"rotate(-18 200 150)\"><rect x=\"110\" y=\"138\" width=\"180\" height=\"24\" rx=\"12\" fill=\"#9aa39a\"/><rect x=\"82\" y=\"85\" width=\"38\" height=\"130\" rx=\"12\" style=\"fill:var(--a)\"/><rect x=\"280\" y=\"85\" width=\"38\" height=\"130\" rx=\"12\" style=\"fill:var(--a)\"/><rect x=\"52\" y=\"108\" width=\"28\" height=\"84\" rx=\"10\" style=\"fill:var(--a2)\"/><rect x=\"320\" y=\"108\" width=\"28\" height=\"84\" rx=\"10\" style=\"fill:var(--a2)\"/><\/g><\/svg>", "online": "<svg viewBox=\"0 0 400 300\" role=\"img\" aria-label=\"Ноутбук с онлайн-уроком\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"300\" fill=\"#12160f\" style=\"fill:var(--c)\"/><circle cx=\"300\" cy=\"80\" r=\"110\" style=\"fill:var(--a);opacity:.13\"/><circle cx=\"80\" cy=\"250\" r=\"90\" style=\"fill:var(--a2);opacity:.13\"/><ellipse cx=\"200\" cy=\"248\" rx=\"140\" ry=\"12\" fill=\"#000\" opacity=\".3\"/><rect x=\"85\" y=\"62\" width=\"230\" height=\"155\" rx=\"14\" fill=\"#262d24\" style=\"stroke:var(--a)\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"6\"/><path d=\"M180 108 L238 140 L180 172 Z\" style=\"fill:var(--a)\"/><path d=\"M55 225 H345 L325 244 H75 Z\" fill=\"#9aa39a\"/><circle cx=\"292\" cy=\"85\" r=\"7\" style=\"fill:var(--a2)\"/><\/svg>", "plan": "<svg viewBox=\"0 0 400 300\" role=\"img\" aria-label=\"План тренировок\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"300\" fill=\"#12160f\" style=\"fill:var(--c)\"/><circle cx=\"300\" cy=\"80\" r=\"110\" style=\"fill:var(--a);opacity:.13\"/><circle cx=\"80\" cy=\"250\" r=\"90\" style=\"fill:var(--a2);opacity:.13\"/><ellipse cx=\"200\" cy=\"248\" rx=\"140\" ry=\"12\" fill=\"#000\" opacity=\".3\"/><rect x=\"115\" y=\"45\" width=\"170\" height=\"205\" rx=\"16\" fill=\"#e9eee4\"/><rect x=\"163\" y=\"32\" width=\"74\" height=\"30\" rx=\"10\" style=\"fill:var(--a)\"/><rect x=\"138\" y=\"90\" width=\"26\" height=\"26\" rx=\"7\" style=\"fill:var(--a2)\"/><path d=\"M144 103l6 6 9-12\" fill=\"none\" stroke=\"#10150c\" stroke-width=\"4\"/><rect x=\"178\" y=\"98\" width=\"82\" height=\"10\" rx=\"5\" fill=\"#8d9788\"/><rect x=\"138\" y=\"135\" width=\"26\" height=\"26\" rx=\"7\" style=\"fill:var(--a2)\"/><path d=\"M144 148l6 6 9-12\" fill=\"none\" stroke=\"#10150c\" stroke-width=\"4\"/><rect x=\"178\" y=\"143\" width=\"82\" height=\"10\" rx=\"5\" fill=\"#8d9788\"/><rect x=\"138\" y=\"180\" width=\"26\" height=\"26\" rx=\"7\" style=\"fill:var(--a2)\"/><path d=\"M144 193l6 6 9-12\" fill=\"none\" stroke=\"#10150c\" stroke-width=\"4\"/><rect x=\"178\" y=\"188\" width=\"82\" height=\"10\" rx=\"5\" fill=\"#8d9788\"/><\/svg>", "kettlebell": "<svg viewBox=\"0 0 400 300\" role=\"img\" aria-label=\"Гиря\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"300\" fill=\"#12160f\" style=\"fill:var(--c)\"/><circle cx=\"300\" cy=\"80\" r=\"110\" style=\"fill:var(--a);opacity:.13\"/><circle cx=\"80\" cy=\"250\" r=\"90\" style=\"fill:var(--a2);opacity:.13\"/><ellipse cx=\"200\" cy=\"248\" rx=\"140\" ry=\"12\" fill=\"#000\" opacity=\".3\"/><path d=\"M155 135 C125 45 275 45 245 135\" style=\"stroke:var(--a)\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"24\"/><circle cx=\"200\" cy=\"175\" r=\"72\" style=\"fill:var(--a)\"/><rect x=\"155\" y=\"228\" width=\"90\" height=\"19\" rx=\"8\" style=\"fill:var(--a)\"/><circle cx=\"200\" cy=\"175\" r=\"30\" style=\"fill:var(--a2)\"/><\/svg>", "watch": "<svg viewBox=\"0 0 400 300\" role=\"img\" aria-label=\"Секундомер\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"300\" fill=\"#12160f\" style=\"fill:var(--c)\"/><circle cx=\"300\" cy=\"80\" r=\"110\" style=\"fill:var(--a);opacity:.13\"/><circle cx=\"80\" cy=\"250\" r=\"90\" style=\"fill:var(--a2);opacity:.13\"/><ellipse cx=\"200\" cy=\"248\" rx=\"140\" ry=\"12\" fill=\"#000\" opacity=\".3\"/><rect x=\"180\" y=\"35\" width=\"40\" height=\"30\" rx=\"7\" fill=\"#9aa39a\"/><circle cx=\"200\" cy=\"155\" r=\"90\" fill=\"#262d24\" style=\"stroke:var(--a)\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"14\"/><path d=\"M200 155V97M200 155l38 24\" stroke=\"#f2f5ef\" stroke-width=\"10\" stroke-linecap=\"round\"/><circle cx=\"200\" cy=\"155\" r=\"11\" style=\"fill:var(--a2)\"/><\/svg>", "bag": "<svg viewBox=\"0 0 400 300\" role=\"img\" aria-label=\"Спортивная сумка и бутылка\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"300\" fill=\"#12160f\" style=\"fill:var(--c)\"/><circle cx=\"300\" cy=\"80\" r=\"110\" style=\"fill:var(--a);opacity:.13\"/><circle cx=\"80\" cy=\"250\" r=\"90\" style=\"fill:var(--a2);opacity:.13\"/><ellipse cx=\"200\" cy=\"248\" rx=\"140\" ry=\"12\" fill=\"#000\" opacity=\".3\"/><path d=\"M135 135 C135 65 245 65 245 135\" style=\"stroke:var(--a)\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"13\"/><rect x=\"65\" y=\"128\" width=\"250\" height=\"112\" rx=\"45\" style=\"fill:var(--a)\"/><path d=\"M92 166H288\" stroke=\"#10150c\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".6\"/><rect x=\"323\" y=\"143\" width=\"38\" height=\"98\" rx=\"14\" style=\"fill:var(--a2)\"/><rect x=\"331\" y=\"125\" width=\"22\" height=\"22\" rx=\"5\" fill=\"#9aa39a\"/><\/svg>"};
+const pic=(k,id)=>{const d=el('div',null,'pic');d.innerHTML=ART[k];return d};
+if(!C.photo)$('#photo').append(pic('dumbbell'));
+[['dumbbell','Гантель'],['kettlebell','Гиря'],['watch','Секундомер'],['online','Онлайн-урок'],['plan','План'],['bag','Сумка']].forEach(([k,t])=>{const b=btn('',()=>{modal(t,'Иллюстрация');$('#dbody').append(pic(k))},'tile');b.append(pic(k),el('span',t));$('#pics').append(b)});
+/* форма */
+C.plans.forEach(p=>$('#ff').add(new Option(p[0]+' — '+money(p[1]),p[0])));
+['Нужна консультация','Программа тренировок'].forEach(x=>$('#ff').add(new Option(x,x)));
+const saveForm=()=>{save('form',{fn:$('#fn').value,ff:$('#ff').value,fw:$('#fw').value,fc:$('#fc').value});$('#count').textContent=$('#fc').value.length+' / 300';$('#out').replaceChildren()};
+const old=load('form',null);if(old){for(const k in old)if(old[k])$('#'+k).value=old[k]}$('#count').textContent=$('#fc').value.length+' / 300';
+$('#form').oninput=saveForm;
+function pick(plan,when){$('#ff').value=plan;if(when)$('#fw').value=when;saveForm();go('#book');toast('Добавлено в заявку')}
+['Я новичок','Хочу разобрать технику','Хочу заниматься регулярно'].forEach(t=>$('#chips').append(btn(t,()=>{const f=$('#fc');if(!f.value.includes(t))f.value=(f.value?f.value+'. ':'')+t;f.value=f.value.slice(0,300);saveForm()},'sm')));
+$('#clearForm').onclick=()=>{$('#form').reset();saveForm();toast('Форма очищена')};
+$('#form').onsubmit=e=>{e.preventDefault();
+ const msg=`Здравствуйте, Николай! Хочу записаться.\nИмя: ${$('#fn').value}\nФормат: ${$('#ff').value}\nКогда: ${$('#fw').value}\nКомментарий: ${$('#fc').value||'нет'}`;
+ const row=el('div',null,'row');row.append(btn('Скопировать',()=>copy(msg)));
+ const link=(t,h)=>{const a=el('a',t,'btn p');a.href=h;a.target='_blank';a.rel='noopener';row.append(a)};
+ if(C.telegram)link('Открыть Telegram','https://t.me/'+encodeURIComponent(C.telegram));
+ if(C.whatsapp)link('Открыть WhatsApp','https://wa.me/'+C.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(msg));
+ $('#out').replaceChildren(el('pre',msg),row,el('p',C.telegram||C.whatsapp?'Заявка пока не отправлена: отправьте её в мессенджере.':'Демо-режим: контакты не подключены, заявка не отправлена.','m sm'))};
+/* форматы и цены */
+C.formats.forEach(([name,text,icon,more],i)=>{const c=el('article',null,'card'),r=el('div',null,'row');r.append(btn('Подробнее',()=>modal(name,more)),btn('Выбрать',()=>pick(i<2?C.plans[i][0]:'Программа тренировок'),'p'));c.append(pic(['dumbbell','online','plan'][i]),el('h3',name),el('p',text,'m'),r);$('#fmt').append(c)});
+let favs=load('fav',[]),only=false;
+function plans(){$('#plans').replaceChildren();C.plans.forEach(([name,price,unit])=>{const on=favs.includes(name);if(only&&!on)return;const c=el('article',null,'card'),r=el('div',null,'row');const h=btn(on?'♥':'♡',()=>{favs=on?favs.filter(x=>x!==name):[...favs,name];save('fav',favs);plans()},'fav');h.setAttribute('aria-label','В избранное: '+name);h.setAttribute('aria-pressed',on);r.append(btn('Записаться',()=>pick(name),'p'),btn('Скопировать цену',()=>copy(name+': '+money(price)+', '+unit)));c.append(h,el('h3',name),el('div',money(price),'price'),el('p',unit,'m'),r);$('#plans').append(c)});$('#nofav').hidden=!(only&&!favs.length)}
+$('#onlyFav').onclick=e=>{only=!only;e.currentTarget.classList.toggle('on',only);e.currentTarget.setAttribute('aria-pressed',only);plans()};plans();
+C.plans.slice(0,2).forEach((p,i)=>$('#calcType').add(new Option(p[0],i)));
+function calc(){const n=+$('#calcN').value;$('#calcCount').textContent=n;$('#calcSum').textContent=money(C.plans[+$('#calcType').value][1]*n)}
+$('#calcN').oninput=calc;$('#calcType').onchange=calc;calc();
+$('#calcBook').onclick=()=>{$('#fc').value=`Интересуют разовые занятия: ${$('#calcN').value}`;pick(C.plans[+$('#calcType').value][0])};
+/* подбор */
+const Q=[['Где удобнее заниматься?',['В зале','Из дома','Самостоятельно']],['Какой у вас опыт?',['Начинаю','Уже занимаюсь']],['Что сейчас важнее?',['Разобрать технику','Держать регулярность']]];let ans=[];
+function quiz(){const box=$('#quiz');box.replaceChildren();const i=ans.length,r=el('div',null,'row');const m=el('div',null,'meter'),f=el('i');f.style.width=i/Q.length*100+'%';m.append(f);box.append(m);
+ if(i<Q.length){box.append(el('p',`Вопрос ${i+1} из ${Q.length}`,'m sm'),el('h3',Q[i][0]));Q[i][1].forEach(a=>r.append(btn(a,()=>{ans.push(a);quiz()})));if(i)r.append(btn('← Назад',()=>{ans.pop();quiz()}))}
+ else{const k=['В зале','Из дома','Самостоятельно'].indexOf(ans[0]);box.append(el('p','Можно начать с формата','m'),el('h3',C.formats[k][0]),el('p','Окончательный выбор обсудите с Николаем.','m sm'));r.append(btn('Выбрать этот формат',()=>{$('#fc').value=ans.slice(1).join('. ');pick(k<2?C.plans[k][0]:'Программа тренировок')},'p'),btn('Пройти заново',()=>{ans=[];quiz()}))}box.append(r)}quiz();
+/* расписание */
+let type='Все';['Все',...new Set(C.slots.map(s=>s[0]))].forEach(d=>$('#day').add(new Option(d==='Все'?'Все дни':d,d)));
+function slots(){const list=C.slots.filter(s=>(type==='Все'||s[2]===type)&&($('#day').value==='Все'||s[0]===$('#day').value));
+ $('#slots').replaceChildren(...list.map(([d,h,t],i)=>{const r=el('div',null,'slot');r.style.animationDelay=i*60+'ms';r.append(el('span',`${d} · ${h} · ${t}`),btn('Выбрать',()=>pick(C.plans[t==='Зал'?0:1][0],d+', '+h)));return r}));
+ if(!list.length)$('#slots').append(el('p','На этот фильтр занятий нет.','m'));$$('#filters [data-type]').forEach(b=>{b.classList.toggle('on',b.dataset.type===type);b.setAttribute('aria-pressed',b.dataset.type===type)})}
+['Все','Зал','Онлайн'].forEach(t=>{const b=btn(t,()=>{type=t;slots()});b.dataset.type=t;$('#filters').append(b)});
+$('#filters').append(btn('Сбросить',()=>{type='Все';$('#day').value='Все';slots()}));$('#day').onchange=slots;slots();
+/* таймер */
+const P=[[20,10],[30,30],[40,20]];let preset=1,rounds=6,left,work=true,round=1,run=null,end=0,sound=false,audio;
+function draw(){const total=P[preset][work?0:1];$('#clock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('#phase').textContent=`${work?'Работа':'Отдых'} · раунд ${round} из ${rounds}`;$('#tbar').style.width=(1-left/total)*100+'%'}
+function stop(){clearInterval(run);run=null;$('#start').textContent='▶ Старт'}
+function resetT(){stop();work=true;round=1;left=P[preset][0];draw()}
+function beep(){if(!sound||!audio)return;const o=audio.createOscillator();o.connect(audio.destination);o.frequency.value=760;o.start();o.stop(audio.currentTime+.18)}
+function tick(){const now=Math.ceil((end-Date.now())/1000);if(now>0){if(now!==left){left=now;draw()}return}beep();if(work&&round===rounds){resetT();$('#phase').textContent='Готово! Все раунды пройдены';return}if(!work)round++;work=!work;left=P[preset][work?0:1];end=Date.now()+left*1000;draw()}
+$('#start').onclick=()=>{if(run){stop();$('#start').textContent='▶ Продолжить'}else{end=Date.now()+left*1000;run=setInterval(tick,200);$('#start').textContent='⏸ Пауза'}};
+$('#resetT').onclick=resetT;$('#minus').onclick=()=>{rounds=Math.max(1,rounds-1);resetT()};$('#plus').onclick=()=>{rounds=Math.min(12,rounds+1);resetT()};
+$('#sound').onclick=e=>{sound=!sound;if(sound){try{audio=audio||new AudioContext();audio.resume()}catch(_){}}e.currentTarget.textContent=sound?'🔊 Звук вкл.':'🔇 Звук выкл.';e.currentTarget.setAttribute('aria-pressed',sound)};
+P.forEach((p,i)=>{const b=btn(p[0]+' / '+p[1]+' сек',()=>{preset=i;$$('#presets button').forEach((x,j)=>x.classList.toggle('on',i===j));resetT()},i===1?'on':'');$('#presets').append(b)});resetT();
+/* сумка */
+const B={gym:['Спортивная одежда','Сменная обувь','Вода','Полотенце','Замок для шкафчика'],home:['Заряженное устройство','Устойчивый интернет','Свободное место','Коврик','Вода']};let pk='gym',done=load('pack',{});
+function pack(){$('#list').replaceChildren(...B[pk].map(t=>{const l=el('label',null,'chk'),i=el('input');i.type='checkbox';i.checked=!!done[pk+t];i.onchange=()=>{done[pk+t]=i.checked;save('pack',done);prog()};l.append(i,el('span',t));return l}));$$('[data-pack]').forEach(b=>b.classList.toggle('on',b.dataset.pack===pk));prog()}
+function prog(){const n=B[pk].filter(t=>done[pk+t]).length;$('#pbar').style.width=n/B[pk].length*100+'%';$('#ptext').textContent=n===B[pk].length?'Всё готово! 🎉':`Готово ${n} из ${B[pk].length}`}
+$$('[data-pack]').forEach(b=>b.onclick=()=>{pk=b.dataset.pack;pack()});$('#clearPack').onclick=()=>{B[pk].forEach(t=>delete done[pk+t]);save('pack',done);pack()};pack();
+/* вопросы */
+[['Подойдёт ли новичку?','Расскажите о своём опыте при записи, чтобы обсудить подходящий уровень.'],['Что взять на тренировку?','Посмотрите раздел «Собери сумку».'],['А если есть травма или заболевание?','До занятий обсудите нагрузку с врачом и предупредите Николая. При боли или плохом самочувствии прекратите тренировку.'],['Как проходит онлайн-занятие?','По видеосвязи. Площадку и детали нужно согласовать с Николаем.'],['Как перенести занятие?','Условия переноса и отмены уточните у Николая до записи.'],['Можно ли тем, кому нет 18?','Запись и участие согласуются с родителем или законным представителем.']].forEach(([q,a])=>{const d=el('details');d.append(el('summary',q),el('p',a));$('#qa').append(d)});
+$('#search').oninput=e=>{const v=e.target.value.toLowerCase();let n=0;$$('#qa details').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(v);if(!d.hidden)n++});$('#noq').hidden=!!n};
+$('#openAll').onclick=()=>$$('#qa details').forEach(d=>d.open=true);$('#closeAll').onclick=()=>$$('#qa details').forEach(d=>d.open=false);
+/* общее */
+$('#share').onclick=()=>/^https?:/.test(location.protocol)?copy(location.href):toast('Ссылка появится после размещения сайта');
+$('#addr').onclick=()=>copy(C.address);$('#rules').onclick=()=>modal('Данные на сайте','Черновик формы, избранное, отметки сумки и тема сохраняются в этом браузере. Сайт сам не отправляет заявку: вы отправляете её в мессенджере.');
+$('#dclose').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+const setTheme=l=>{document.body.classList.toggle('light',l);save('light',l)};setTheme(load('light',false));$('#theme').onclick=()=>setTheme(!document.body.classList.contains('light'));
+const closeNav=()=>{$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')};
+$('#burger').onclick=()=>$('#burger').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));$('#nav').onclick=closeNav;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn');if(!b)return;const r=b.getBoundingClientRect(),s=el('span',null,'rip');s.style.left=e.clientX-r.left-6+'px';s.style.top=e.clientY-r.top-6+'px';b.append(s);setTimeout(()=>s.remove(),600)});
+$('#up').onclick=()=>go('#top');
+function onScroll(){const h=document.documentElement;$('#bar').style.transform=`scaleX(${scrollY/(h.scrollHeight-innerHeight)||0})`;$('#up').classList.toggle('show',scrollY>700);let cur='';$$('main section').forEach(s=>{if(s.getBoundingClientRect().top<200)cur=s.id});$$('#nav a').forEach(a=>a.classList.toggle('cur',a.hash==='#'+cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#pw').onpointermove=e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg)`};
+$('#pw').onpointerleave=e=>e.currentTarget.style.transform='';
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px -40px'});$$('.rv').forEach(s=>io.observe(s))}
+</script>
+</body>
+</html>
